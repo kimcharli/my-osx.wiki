@@ -1,0 +1,12 @@
+nginx:
+  image: 'nginx'
+  restart: always
+  ports:
+    - '9090:80'
+  volumes:
+    - '/Users/ckim/PycharmProjects/my-osx.wiki:/usr/share/nginx/html:ro'
+    - '/Users/ckim/PycharmProjects/my-osx.wiki/docker-compose/all/nginx/conf.d:/etc/nginx/conf.d:ro'
+    - '/Users/ckim/PycharmProjects/my-osx.wiki/docker-compose/all/nginx/nginx.conf:/etc/nginx/nginx.conf:ro'
+    - '/Users/ckim/PycharmProjects/my-osx.wiki/docker-compose/all/nginx/mime.types:/etc/nginx/mime.types:ro'
+
+
