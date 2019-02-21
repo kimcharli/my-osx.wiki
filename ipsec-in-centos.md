@@ -78,7 +78,7 @@ net.ipv4.conf.virbr0.forwarding = 1
 allow ports and protocols
 ```
 sudo iptables -I INPUT 1 -i br0 -p udp --dport 500 -j ACCEPT
-udo iptables -I INPUT 1 -p 50 -j ACCEPT        
+sudo iptables -I INPUT 1 -p 50 -j ACCEPT        
 sudo iptables -I INPUT 1 -p 51 -j ACCEPT
 ```
 
