@@ -13,13 +13,14 @@ To access VMs created on private bridge virbr0 of a server from intranet
 - firewalld
 
 # server setup
+## package install
 ```
 sudo yum install libreswan strongswan
 sudo ipsec initnss 
 sudo systemctl start ipsec
 sudo systemctl enable ipsec
 ```
-
+## setup keys (not used in this example)
 ```
 [contrail@server2 ~]$ sudo ipsec newhostkey --output /etc/ipsec.d/hostkey.secrets
 Generated RSA key pair with CKAID e69ac126a840038c10e5ddc3e5acab67b6bd0e28 was stored in the NSS database
@@ -33,6 +34,7 @@ cert9.db  hostkey.secrets  key4.db  pkcs11.txt  policies
 [contrail@server2 ~]$ 
 ```
 
+## add configuration
 /etc/ipsec.d/server2-virbr0.conf
 - typically, left as local host, right as remote host 
 ```
@@ -57,13 +59,13 @@ conn server2-virbr0
     xauthby=pam
 ```    
 
+## add secret
 /etc/ipsec.d/server2-virbr0.secrets
 ```
 10.85.192.5 %any : PSK "KeyForServer2Virbr0"
 ```
 
-
-enable forwarding for br0 and virbr0
+## enable forwarding for br0 and virbr0
 ```
 [contrail@server2 ~]$ cat /etc/sysctl.conf | grep -v "#"
 net.ipv4.ip_forward = 1
@@ -74,6 +76,8 @@ net.ipv4.conf.br0.forwarding = 1
 net.ipv4.conf.virbr0.forwarding = 1
 [contrail@server2 ~]$ 
 ```
+
+## setup iptables
 
 allow ports and protocols
 ```
@@ -87,6 +91,10 @@ allow forwarding in between 192.168.122.200 to 192.168.122.0/24
 sudo iptables -I FORWARD 1 -s 192.168.122.0/24 -d 192.168.122.0/24 -j ACCEPT
 ```
 
+save
+```
+sudo iptables-save | tee /etc/sysconfig/iptables
+```
 
 
 # OSX setup
