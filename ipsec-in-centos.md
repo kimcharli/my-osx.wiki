@@ -88,9 +88,10 @@ sudo iptables -I INPUT 1 -p 51 -j ACCEPT
 
 in firewalld (and make it permanent)
 ```
-sudo sudo firewall-cmd --add-port=50/udp
-sudo sudo firewall-cmd --add-port=51/udp
-sudo sudo firewall-cmd --add-port=500/udp
+sudo firewall-cmd --add-port=50/udp
+sudo firewall-cmd --add-port=51/udp
+sudo firewall-cmd --add-port=500/udp
+sudo firewall-cmd --reload
 ```
 
 
