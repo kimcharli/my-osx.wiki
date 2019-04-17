@@ -86,10 +86,24 @@ sudo iptables -I INPUT 1 -p 50 -j ACCEPT
 sudo iptables -I INPUT 1 -p 51 -j ACCEPT
 ```
 
+in firewalld (and make it permanent)
+```
+sudo sudo firewall-cmd --add-port=50/udp
+sudo sudo firewall-cmd --add-port=51/udp
+sudo sudo firewall-cmd --add-port=500/udp
+```
+
+
 allow forwarding in between 192.168.122.200 to 192.168.122.0/24
 ```
 sudo iptables -I FORWARD 1 -s 192.168.122.0/24 -d 192.168.122.0/24 -j ACCEPT
 ```
+
+in firewalld
+```
+sudo firewall-cmd --add-rich-rule="rule family=ipv4 source address=10.1.0.0/24 destination address=10.1.0.0/24 port port=80-8443 protocol=tcp accept"
+```
+
 
 save
 ```
