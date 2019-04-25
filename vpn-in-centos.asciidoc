@@ -1,26 +1,33 @@
-# purpose
+== purpose
 To access VMs created on private bridge virbr0 of a server from intranet
 
-# environment
+== environment
 - VPN server 10.85.192.5 to expose 192.168.122.0/24 ( .1 - .100 )
 - centos 7.5
 - client osx 10.14
 - iptables
 
-## TODO
+== better approach
+----
+sshuttle -r root@wf-contrail-01-yum.englab.juniper.net 192.168.2.0/24 -D
+sshuttle -r root@192.168.2.1 10.1.0.0/24 10.2.0.0/24 
+----
+
+
+== TODO
 - RSA
 - ubuntu and windows
 - firewalld
 
-# server setup
-## package install
+== server setup
+=== package install
 ```
 sudo yum install libreswan strongswan
 sudo ipsec initnss 
 sudo systemctl start ipsec
 sudo systemctl enable ipsec
 ```
-## setup keys (not used in this example)
+=== setup keys (not used in this example)
 ```
 [contrail@server2 ~]$ sudo ipsec newhostkey --output /etc/ipsec.d/hostkey.secrets
 Generated RSA key pair with CKAID e69ac126a840038c10e5ddc3e5acab67b6bd0e28 was stored in the NSS database
@@ -34,10 +41,11 @@ cert9.db  hostkey.secrets  key4.db  pkcs11.txt  policies
 [contrail@server2 ~]$ 
 ```
 
-## add configuration
+=== add configuration
 /etc/ipsec.d/server2-virbr0.conf
 - typically, left as local host, right as remote host 
-```
+
+----
 conn server2-virbr0
     authby=secret
     pfs=no
@@ -57,15 +65,16 @@ conn server2-virbr0
     rightmodecfgclient=yes
     modecfgpull=yes
     xauthby=pam
-```    
+----
+    
 
-## add secret
+=== add secret
 /etc/ipsec.d/server2-virbr0.secrets
-```
+----
 10.85.192.5 %any : PSK "KeyForServer2Virbr0"
-```
+----
 
-## enable forwarding for br0 and virbr0
+=== enable forwarding for br0 and virbr0
 ```
 [contrail@server2 ~]$ cat /etc/sysctl.conf | grep -v "#"
 net.ipv4.ip_forward = 1
@@ -77,7 +86,7 @@ net.ipv4.conf.virbr0.forwarding = 1
 [contrail@server2 ~]$ 
 ```
 
-## setup iptables
+=== setup iptables
 
 allow ports and protocols
 ```
@@ -112,7 +121,7 @@ sudo iptables-save | tee /etc/sysconfig/iptables
 ```
 
 
-# OSX setup
+== OSX setup
 - in Network Preference, click + in left pane
   - set interface to VPN, select VPN Type to Cisco IPSec, and set Service Name (i.e. server2-virbr0)
 - in Authentication Settings
@@ -120,7 +129,7 @@ sudo iptables-save | tee /etc/sysconfig/iptables
 - set Server Address to 10.85.192.5, and Account Name for a user name registered in the server, and its password in Password
 
 
-# misc
+== misc
 - useful to monitor the count
 ```
  [contrail@server2 ~]$ sudo iptables -Z INPUT
