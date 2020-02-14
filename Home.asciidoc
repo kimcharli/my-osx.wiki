@@ -2,7 +2,7 @@
 :toc:
 
 ## Products
-[SRX vSRX](SRV-vSRX)
+link:SRV-vSRX[SRX vSRX]
 
 ## local httpd
 
@@ -42,6 +42,27 @@ for <file>.md, create <file>.html from <md-template>.html by replacing <context/
 
 
 
-## [ipsec in centos](ipsec-in-centos)
-## [ssh tunnel](ssh-tunnel)
+## link:vpn-in-centos[vpn in centos]
+
+## link:ssh-tunnel[ssh tunnel]
+
+## mac docker
+https://docs.docker.com/docker-for-mac/
+
+some commands
+----
+docker -H unix:///var/run/docker.sock ps
+
+curl --unix-socket /var/run/docker.sock http:///localhost/version
+----
+
+tested for https://raw.githubusercontent.com/kimcharli/my-osx/master/terraform/nginx-test/main.tf
+
+////
+:sourcedir: __special
+include::{sourcedir}/md-renderer.html[]
+////
+
+// uri include is not supported - without allow-uri-read
+// include::https://raw.githubusercontent.com/kimcharli/my-osx/master/terraform/nginx-test/main.tf[]
 
